@@ -1,0 +1,89 @@
+uild me a complete eCommerce web app using HTML, CSS, and JavaScript only (no backend).
+
+The web app should have the following pages and features:
+
+1. Product List Page (Homepage):
+
+A responsive grid layout showcasing products (at least 6 sample products).
+
+Each product card should include an image (use Nigerian-style online shop images, e.g., fashion, electronics, groceries — placeholder images can be from https://via.placeholder.com/ or Unsplash).
+
+Each card should display product name, short description, price in ₦ (Naira), and an “Add to Cart” button.
+
+Smooth hover animations (scale-up, shadow, button hover effect).
+
+2. Cart Page:
+
+Displays all items added to the cart.
+
+Each item shows name, price, quantity selector (with + and – buttons), and subtotal.
+
+Cart should calculate the total price dynamically in Naira (₦).
+
+Option to remove items from the cart.
+
+3. Checkout Page:
+
+Simple checkout form: Full Name, Email, Phone, Address, Payment Method (dropdown with "Pay on Delivery" and "Card Payment").
+
+Order Summary with total cost.
+
+“Place Order” button with a confirmation alert (alert("Thank you for shopping with us!")).
+
+4. Contact Us Page:
+
+A simple contact form (Name, Email, Message).
+
+Nigerian dummy contact details (example:
+
+Address: 15 Allen Avenue, Ikeja, Lagos, Nigeria
+
+Phone: +234 810 123 4567
+
+Email: support@naijashop.com
+
+)
+
+Embedded Google Map (optional).
+
+Social media icons (Facebook, Instagram, Twitter).
+
+UI & Styling Requirements:
+
+Use modern, professional design with clean UI.
+
+Soft background colors (light grey, white, cream) with accent colors (green, orange, or gold).
+
+Use Google Fonts (e.g., Poppins or Montserrat).
+
+Smooth animations (fade-in sections, button hover effects, slide-in cart items).
+
+Mobile-responsive layout with hamburger navigation menu.
+
+JavaScript Functionality:
+
+Add to Cart functionality with data stored in localStorage so the cart persists between pages.
+
+Update cart total dynamically when quantities change.
+
+Remove item functionality.
+
+Form validation for checkout and contact forms.
+
+Smooth scroll for navigation links.
+
+Structure the project with these files:
+
+index.html (Product list page)
+
+cart.html (Cart page)
+
+checkout.html (Checkout page)
+
+contact.html (Contact Us page)
+
+style.css (All styling and animations)
+
+script.js (All interactivity and cart logic)
+
+Deliver the project in a way that looks like a real Nigerian online store — clean, modern, responsive, with smooth animations.

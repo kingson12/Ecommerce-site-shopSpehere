@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { CTASection } from '@/components/cta-section';
 import { CartItem, CheckoutForm } from '@/lib/types';
 import { getCartFromStorage, getCartTotal, clearCart } from '@/lib/cart';
 import { formatCurrency } from '@/lib/products';
@@ -257,6 +258,19 @@ export default function Checkout() {
           </CardContent>
         </Card>
       </div>
+
+      {/* CTA Section */}
+      <section className="mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CTASection 
+            variant="gradient"
+            title="Thank You for Shopping with Us!"
+            subtitle="Your order is being processed. We'll send you a confirmation email shortly with tracking details."
+            primaryButton={{ text: "Continue Shopping", href: "/products" }}
+            secondaryButton={{ text: "Track Orders", href: "/contact" }}
+          />
+        </div>
+      </section>
     </div>
   );
 }

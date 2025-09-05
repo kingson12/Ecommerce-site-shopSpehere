@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { CartItem } from '@/lib/types';
 import { getCartFromStorage, updateQuantity, removeFromCart, getCartTotal } from '@/lib/cart';
 import { formatCurrency } from '@/lib/products';
+import { CTASection } from '@/components/cta-section';
 
 export default function Cart() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -180,6 +181,17 @@ export default function Cart() {
           </div>
         </CardContent>
       </Card>
+
+      {/* CTA Section */}
+      <section className="mt-20">
+        <CTASection 
+          variant="secondary"
+          title="Ready to Check Out?"
+          subtitle="Complete your purchase with secure payment and get your items delivered quickly to your doorstep."
+          primaryButton={{ text: "Proceed to Checkout", href: "/checkout" }}
+          secondaryButton={{ text: "Continue Shopping", href: "/products" }}
+        />
+      </section>
     </div>
   );
 }

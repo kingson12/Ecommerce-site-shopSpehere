@@ -24,6 +24,7 @@ export function Navigation() {
 
   const navItems = [
     { path: '/', label: 'Home', testId: 'nav-home' },
+    { path: '/products', label: 'Products', testId: 'nav-products' },
     { path: '/testimonials', label: 'Reviews', testId: 'nav-testimonials' },
     { path: '/cart', label: 'Cart', testId: 'nav-cart' },
     { path: '/checkout', label: 'Checkout', testId: 'nav-checkout' },

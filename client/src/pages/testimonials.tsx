@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { CTASection } from '@/components/cta-section';
 import { useToast } from '@/hooks/use-toast';
 
 interface Testimonial {
@@ -381,6 +382,17 @@ export default function Testimonials() {
           </Card>
         )}
       </div>
+
+      {/* CTA Section */}
+      <section className="mt-20">
+        <CTASection 
+          variant="primary"
+          title="Join Our Happy Customers!"
+          subtitle="Experience the quality and service that has made thousands of customers choose NaijaShop for their shopping needs."
+          primaryButton={{ text: "Start Shopping", href: "/products" }}
+          secondaryButton={{ text: "View Cart", href: "/cart" }}
+        />
+      </section>
     </div>
   );
 }

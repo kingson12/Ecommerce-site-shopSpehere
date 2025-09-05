@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { CTASection } from '@/components/cta-section';
 import { ContactForm } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
@@ -240,6 +241,19 @@ export default function Contact() {
           </Card>
         </div>
       </div>
+
+      {/* CTA Section */}
+      <section className="mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CTASection 
+            variant="gradient"
+            title="Start Shopping with Us Today!"
+            subtitle="Experience the best of Nigerian products with quality guarantee, secure payment, and fast delivery."
+            primaryButton={{ text: "Browse Products", href: "/products" }}
+            secondaryButton={{ text: "View Reviews", href: "/testimonials" }}
+          />
+        </div>
+      </section>
     </div>
   );
 }

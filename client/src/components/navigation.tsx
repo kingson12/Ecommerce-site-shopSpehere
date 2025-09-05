@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import { ShoppingBag, ShoppingCart, Menu, X } from 'lucide-react';
+import { ShoppingBag, ShoppingCart, Menu, X, LogIn, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getCartFromStorage, getCartItemCount } from '@/lib/cart';
@@ -67,8 +67,33 @@ export function Navigation() {
               ))}
             </div>
 
-            {/* Cart Icon & Mobile Menu Button */}
-            <div className="flex items-center space-x-4">
+            {/* Auth Buttons, Cart Icon & Mobile Menu Button */}
+            <div className="flex items-center space-x-3">
+              {/* Desktop Auth Buttons */}
+              <div className="hidden md:flex items-center space-x-2">
+                <Link href="/signin">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-10 px-4 rounded-xl hover:bg-primary/10 transition-all duration-300 group"
+                    data-testid="signin-button"
+                  >
+                    <LogIn className="h-4 w-4 mr-2 group-hover:text-primary transition-colors" />
+                    Sign In
+                  </Button>
+                </Link>
+                <Link href="/signup">
+                  <Button
+                    size="sm"
+                    className="h-10 px-4 rounded-xl bg-primary hover:bg-primary/90 transition-all duration-300 group"
+                    data-testid="signup-button"
+                  >
+                    <UserPlus className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
+                    Sign Up
+                  </Button>
+                </Link>
+              </div>
+
               <Link href="/cart" className="relative group" data-testid="cart-button">
                 <Button variant="ghost" size="icon" className="relative w-12 h-12 rounded-xl hover:bg-primary/10 transition-all duration-300 group-hover:scale-110">
                   <ShoppingCart className="h-6 w-6 text-foreground group-hover:text-primary transition-colors duration-300" />

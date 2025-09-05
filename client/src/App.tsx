@@ -11,6 +11,8 @@ import Checkout from "@/pages/checkout";
 import Contact from "@/pages/contact";
 import ProductDetails from "@/pages/product-details";
 import Testimonials from "@/pages/testimonials";
+import Signin from "@/pages/signin";
+import Signup from "@/pages/signup";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -23,6 +25,8 @@ function Router() {
       <Route path="/checkout" component={Checkout} />
       <Route path="/contact" component={Contact} />
       <Route path="/testimonials" component={Testimonials} />
+      <Route path="/signin" component={Signin} />
+      <Route path="/signup" component={Signup} />
       <Route component={NotFound} />
     </Switch>
   );

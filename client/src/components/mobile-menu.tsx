@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { X, ShoppingBag } from 'lucide-react';
+import { X, ShoppingBag, LogIn, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface NavItem {
@@ -65,6 +65,29 @@ export function MobileMenu({ isOpen, onClose, navItems, currentLocation }: Mobil
                 {item.label}
               </Link>
             ))}
+            
+            {/* Mobile Auth Buttons */}
+            <div className="border-t border-border pt-4 mt-6 space-y-3">
+              <Link href="/signin" onClick={handleNavClick}>
+                <Button
+                  variant="ghost"
+                  className="w-full justify-start h-12 rounded-xl hover:bg-primary/10 transition-all duration-300"
+                  data-testid="mobile-signin-button"
+                >
+                  <LogIn className="h-5 w-5 mr-3" />
+                  Sign In
+                </Button>
+              </Link>
+              <Link href="/signup" onClick={handleNavClick}>
+                <Button
+                  className="w-full justify-start h-12 rounded-xl bg-primary hover:bg-primary/90 transition-all duration-300"
+                  data-testid="mobile-signup-button"
+                >
+                  <UserPlus className="h-5 w-5 mr-3" />
+                  Sign Up
+                </Button>
+              </Link>
+            </div>
           </nav>
         </div>
       </div>

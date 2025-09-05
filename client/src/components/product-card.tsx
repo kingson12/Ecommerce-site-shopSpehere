@@ -5,6 +5,8 @@ import { Product } from '@/lib/types';
 import { formatCurrency } from '@/lib/products';
 import { addToCart } from '@/lib/cart';
 import { useToast } from '@/hooks/use-toast';
+import { Link } from 'wouter';
+import { Eye, Heart } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +23,34 @@ export function ProductCard({ product }: ProductCardProps) {
       title: "Added to cart",
       description: `${product.name} has been added to your cart.`,
     });
+  };
+
+  const toggleWishlist = () => {
+    const wishlist = JSON.parse(localStorage.getItem('naijashop-wishlist') || '[]');
+    const isWishlisted = wishlist.includes(product.id);
+    let newWishlist;
+    
+    if (isWishlisted) {
+      newWishlist = wishlist.filter((productId: number) => productId !== product.id);
+      toast({
+        title: "Removed from wishlist",
+        description: `${product.name} has been removed from your wishlist.`,
+      });
+    } else {
+      newWishlist = [...wishlist, product.id];
+      toast({
+        title: "Added to wishlist",
+        description: `${product.name} has been added to your wishlist.`,
+      });
+    }
+    
+    localStorage.setItem('naijashop-wishlist', JSON.stringify(newWishlist));
+    window.dispatchEvent(new Event('wishlistUpdated'));
+  };
+
+  const isWishlisted = () => {
+    const wishlist = JSON.parse(localStorage.getItem('naijashop-wishlist') || '[]');
+    return wishlist.includes(product.id);
   };
 
   const getBadgeInfo = () => {
@@ -54,11 +84,34 @@ export function ProductCard({ product }: ProductCardProps) {
           </Badge>
         )}
         
-        {/* Quick preview on hover */}
-        <div className="absolute bottom-4 left-4 right-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+        {/* Wishlist Button */}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleWishlist}
+          className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm hover:bg-white rounded-full shadow-lg z-10"
+          data-testid={`wishlist-${product.id}`}
+        >
+          <Heart className={`h-5 w-5 ${isWishlisted() ? 'text-red-500 fill-current' : 'text-muted-foreground'}`} />
+        </Button>
+        
+        {/* Quick actions on hover */}
+        <div className="absolute bottom-4 left-4 right-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 space-y-2">
+          <div className="flex gap-2">
+            <Link href={`/product/${product.id}`} className="flex-1">
+              <Button 
+                variant="outline"
+                className="w-full bg-white/90 hover:bg-white text-primary font-semibold py-3 rounded-xl shadow-lg backdrop-blur-sm"
+                data-testid={`view-details-${product.id}`}
+              >
+                <Eye className="w-4 h-4 mr-2" />
+                View Details
+              </Button>
+            </Link>
+          </div>
           <Button 
             onClick={handleAddToCart}
-            className="w-full bg-white/90 hover:bg-white text-primary font-semibold py-3 rounded-xl shadow-lg backdrop-blur-sm"
+            className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 rounded-xl shadow-lg"
             data-testid={`add-to-cart-${product.id}`}
           >
             Quick Add to Cart

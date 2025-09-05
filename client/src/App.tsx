@@ -8,15 +8,19 @@ import Home from "@/pages/home";
 import Cart from "@/pages/cart";
 import Checkout from "@/pages/checkout";
 import Contact from "@/pages/contact";
+import ProductDetails from "@/pages/product-details";
+import Testimonials from "@/pages/testimonials";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/product/:id" component={ProductDetails} />
       <Route path="/cart" component={Cart} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/contact" component={Contact} />
+      <Route path="/testimonials" component={Testimonials} />
       <Route component={NotFound} />
     </Switch>
   );

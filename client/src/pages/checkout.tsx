@@ -26,6 +26,7 @@ const checkoutSchema = z.object({
 
 export default function Checkout() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
@@ -59,8 +60,10 @@ export default function Checkout() {
         return;
       }
 
+      setIsSubmitting(true);
+      
       // Simulate order processing
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
       // Clear cart and show success message
       clearCart();
@@ -80,6 +83,8 @@ export default function Checkout() {
         description: "There was an error processing your order. Please try again.",
         variant: "destructive",
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -193,10 +198,10 @@ export default function Checkout() {
                 <Button 
                   type="submit" 
                   className="w-full btn-primary text-lg font-semibold py-4"
-                  disabled={form.formState.isSubmitting}
+                  disabled={isSubmitting}
                   data-testid="place-order-button"
                 >
-                  {form.formState.isSubmitting ? 'Processing...' : 'Place Order'}
+                  {isSubmitting ? 'Processing Order...' : 'Place Order'}
                 </Button>
               </form>
             </Form>

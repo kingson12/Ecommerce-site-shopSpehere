@@ -1,0 +1,1075 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaijaShop - Premium Nigerian eCommerce Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Poppins", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --background: hsl(0 0% 99%);
+            --foreground: hsl(220 9% 12%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(220 9% 12%);
+            --primary: hsl(157 63% 39%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(42 96% 47%);
+            --secondary-foreground: hsl(0 0% 100%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215 16% 47%);
+            --accent: hsl(24 95% 60%);
+            --accent-foreground: hsl(0 0% 100%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --border: hsl(214 32% 91%);
+            --input: hsl(214 32% 91%);
+            --ring: hsl(157 63% 39%);
+            --radius: 0.75rem;
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-badge {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), hsl(157 63% 45%));
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .quantity-input {
+            -moz-appearance: textfield;
+        }
+
+        .quantity-input::-webkit-outer-spin-button,
+        .quantity-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-card shadow-sm border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shopping-bag text-primary-foreground text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold text-primary">NaijaShop</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="showPage('home')" class="nav-link text-foreground hover:text-primary transition-colors duration-200 font-medium">Home</button>
+                    <button onclick="showPage('cart')" class="nav-link text-foreground hover:text-primary transition-colors duration-200 font-medium">Cart</button>
+                    <button onclick="showPage('checkout')" class="nav-link text-foreground hover:text-primary transition-colors duration-200 font-medium">Checkout</button>
+                    <button onclick="showPage('contact')" class="nav-link text-foreground hover:text-primary transition-colors duration-200 font-medium">Contact</button>
+                </div>
+
+                <!-- Cart Icon -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="showPage('cart')" class="relative p-2 text-foreground hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 cart-badge text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 text-foreground hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-card shadow-xl z-40 md:hidden">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-primary-foreground text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-primary">NaijaShop</span>
+                    </div>
+                    <button id="close-mobile-menu" class="text-foreground hover:text-primary">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <nav class="space-y-4">
+                    <button onclick="showPage('home'); closeMobileMenu();" class="block w-full text-left py-3 px-4 text-foreground hover:bg-muted hover:text-primary rounded-lg transition-all duration-200 font-medium">Home</button>
+                    <button onclick="showPage('cart'); closeMobileMenu();" class="block w-full text-left py-3 px-4 text-foreground hover:bg-muted hover:text-primary rounded-lg transition-all duration-200 font-medium">Cart</button>
+                    <button onclick="showPage('checkout'); closeMobileMenu();" class="block w-full text-left py-3 px-4 text-foreground hover:bg-muted hover:text-primary rounded-lg transition-all duration-200 font-medium">Checkout</button>
+                    <button onclick="showPage('contact'); closeMobileMenu();" class="block w-full text-left py-3 px-4 text-foreground hover:bg-muted hover:text-primary rounded-lg transition-all duration-200 font-medium">Contact</button>
+                </nav>
+            </div>
+        </div>
+        <div id="mobile-menu-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-30" onclick="closeMobileMenu()"></div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero-section py-20 mb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Welcome to <span class="text-secondary">NaijaShop</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white opacity-90 mb-8 max-w-3xl mx-auto">
+                    Discover premium Nigerian products with fast delivery across Lagos and beyond
+                </p>
+                <button onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})" 
+                        class="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 hover:transform hover:scale-105">
+                    Shop Now
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products-section" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Products</h2>
+                    <p class="text-muted-foreground text-lg max-w-2xl mx-auto">Discover our carefully curated selection of premium Nigerian products</p>
+                </div>
+
+                <!-- Product Categories -->
+                <div class="flex justify-center mb-8">
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium transition-all duration-200">All Products</button>
+                        <button onclick="filterProducts('fashion')" class="filter-btn px-6 py-2 rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground font-medium transition-all duration-200">Fashion</button>
+                        <button onclick="filterProducts('electronics')" class="filter-btn px-6 py-2 rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground font-medium transition-all duration-200">Electronics</button>
+                        <button onclick="filterProducts('groceries')" class="filter-btn px-6 py-2 rounded-full bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground font-medium transition-all duration-200">Groceries</button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Fashion Products -->
+                    <!-- Traditional Nigerian Agbada -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="fashion">
+                        <div class="relative">
+                            <!-- High-quality traditional Nigerian agbada outfit -->
+                            <img src="https://pixabay.com/get/g90ecc09f87e430a616800d80180b38f4d2805a0a05dd8e3b9f125977788631f9d53a9a85230a5f0ab732e1a04ff0e5fb9ecb78d638f68bebc918dc5f38fbace1_1280.jpg" 
+                                 alt="Traditional Nigerian Agbada" class="w-full h-64 object-cover">
+                            <div class="absolute top-3 right-3 bg-secondary text-secondary-foreground px-2 py-1 rounded-full text-sm font-medium">New</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Premium Agbada</h3>
+                            <p class="text-muted-foreground mb-4">Traditional Nigerian formal wear with intricate embroidery</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦45,000</span>
+                                <button onclick="addToCart(1)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nigerian Fashion Dress -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="fashion">
+                        <div class="relative">
+                            <!-- Stylish modern Nigerian dress with ankara patterns -->
+                            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Modern Ankara Dress" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Ankara Midi Dress</h3>
+                            <p class="text-muted-foreground mb-4">Contemporary design with authentic Nigerian print</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦18,500</span>
+                                <button onclick="addToCart(2)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Men's Kaftan -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="fashion">
+                        <div class="relative">
+                            <!-- Elegant Nigerian kaftan for men -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Men's Traditional Kaftan" class="w-full h-64 object-cover">
+                            <div class="absolute top-3 right-3 bg-accent text-accent-foreground px-2 py-1 rounded-full text-sm font-medium">Sale</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Designer Kaftan</h3>
+                            <p class="text-muted-foreground mb-4">Luxurious cotton kaftan with gold embellishments</p>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-sm text-muted-foreground line-through">₦32,000</span>
+                                    <span class="text-2xl font-bold text-primary ml-2">₦25,600</span>
+                                </div>
+                                <button onclick="addToCart(3)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fashion Accessories -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="fashion">
+                        <div class="relative">
+                            <!-- Beautiful African jewelry and accessories -->
+                            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="African Jewelry Set" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Beaded Jewelry Set</h3>
+                            <p class="text-muted-foreground mb-4">Handcrafted traditional beaded necklace and earrings</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦12,800</span>
+                                <button onclick="addToCart(4)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Electronics Products -->
+                    <!-- Smartphone -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="electronics">
+                        <div class="relative">
+                            <!-- Latest smartphone model -->
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Premium Smartphone" class="w-full h-64 object-cover">
+                            <div class="absolute top-3 right-3 bg-secondary text-secondary-foreground px-2 py-1 rounded-full text-sm font-medium">Hot</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Premium Smartphone</h3>
+                            <p class="text-muted-foreground mb-4">Latest model with 128GB storage and dual camera</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦285,000</span>
+                                <button onclick="addToCart(5)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Laptop -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="electronics">
+                        <div class="relative">
+                            <!-- Modern laptop computer -->
+                            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Business Laptop" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Business Laptop</h3>
+                            <p class="text-muted-foreground mb-4">Intel i7 processor, 16GB RAM, perfect for professionals</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦485,000</span>
+                                <button onclick="addToCart(6)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Headphones -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="electronics">
+                        <div class="relative">
+                            <!-- High-quality wireless headphones -->
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Wireless Headphones" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Wireless Headphones</h3>
+                            <p class="text-muted-foreground mb-4">Premium audio quality with noise cancellation</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦75,000</span>
+                                <button onclick="addToCart(7)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Watch -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="electronics">
+                        <div class="relative">
+                            <!-- Modern smartwatch with fitness tracking -->
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Smart Fitness Watch" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Smart Fitness Watch</h3>
+                            <p class="text-muted-foreground mb-4">Health monitoring with GPS and water resistance</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦125,000</span>
+                                <button onclick="addToCart(8)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grocery Products -->
+                    <!-- Rice -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="groceries">
+                        <div class="relative">
+                            <!-- Premium bag of rice -->
+                            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Premium Rice 25kg" class="w-full h-64 object-cover">
+                            <div class="absolute top-3 right-3 bg-primary text-primary-foreground px-2 py-1 rounded-full text-sm font-medium">Local</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Premium Rice 25kg</h3>
+                            <p class="text-muted-foreground mb-4">High-quality long grain rice, locally sourced</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦18,500</span>
+                                <button onclick="addToCart(9)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Palm Oil -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="groceries">
+                        <div class="relative">
+                            <!-- Fresh palm oil bottle -->
+                            <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Fresh Palm Oil 4L" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Fresh Palm Oil 4L</h3>
+                            <p class="text-muted-foreground mb-4">Pure red palm oil from fresh palm fruits</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦8,200</span>
+                                <button onclick="addToCart(10)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plantain -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="groceries">
+                        <div class="relative">
+                            <!-- Fresh bunch of plantains -->
+                            <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Fresh Plantain Bunch" class="w-full h-64 object-cover">
+                            <div class="absolute top-3 right-3 bg-accent text-accent-foreground px-2 py-1 rounded-full text-sm font-medium">Fresh</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Fresh Plantain (1 Bunch)</h3>
+                            <p class="text-muted-foreground mb-4">Sweet ripe plantains, perfect for frying</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦2,500</span>
+                                <button onclick="addToCart(11)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yam Tubers -->
+                    <div class="product-card bg-card rounded-lg shadow-lg overflow-hidden border border-border" data-category="groceries">
+                        <div class="relative">
+                            <!-- Fresh yam tubers -->
+                            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                 alt="Fresh Yam Tubers" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Fresh Yam Tubers (5kg)</h3>
+                            <p class="text-muted-foreground mb-4">Premium quality yam tubers from Nigerian farms</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">₦6,800</span>
+                                <button onclick="addToCart(12)" class="btn-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page-section">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h1 class="text-3xl md:text-4xl font-bold text-foreground mb-8">Shopping Cart</h1>
+            
+            <div id="cart-empty" class="text-center py-16">
+                <div class="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-shopping-cart text-muted-foreground text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-semibold text-foreground mb-4">Your cart is empty</h2>
+                <p class="text-muted-foreground mb-8">Add some products to your cart to see them here</p>
+                <button onclick="showPage('home')" class="btn-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                    Continue Shopping
+                </button>
+            </div>
+
+            <div id="cart-content" class="hidden">
+                <div class="bg-card rounded-lg shadow-lg border border-border p-6 mb-8">
+                    <div id="cart-items" class="space-y-6">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="bg-card rounded-lg shadow-lg border border-border p-6">
+                    <div class="flex justify-between items-center text-xl font-semibold mb-6">
+                        <span>Total:</span>
+                        <span id="cart-total" class="text-primary">₦0</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="showPage('home')" class="flex-1 bg-muted text-muted-foreground px-6 py-3 rounded-lg font-medium hover:bg-muted/80 transition-all duration-200">
+                            Continue Shopping
+                        </button>
+                        <button onclick="showPage('checkout')" class="flex-1 btn-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout-page" class="page-section">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h1 class="text-3xl md:text-4xl font-bold text-foreground mb-8">Checkout</h1>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Checkout Form -->
+                <div class="bg-card rounded-lg shadow-lg border border-border p-6">
+                    <h2 class="text-2xl font-semibold text-foreground mb-6">Delivery Information</h2>
+                    
+                    <form id="checkout-form" class="space-y-6">
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-foreground mb-2">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required 
+                                   class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-foreground mb-2">Email Address *</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input">
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-foreground mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+234 801 234 5678"
+                                   class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input">
+                        </div>
+
+                        <div>
+                            <label for="address" class="block text-sm font-medium text-foreground mb-2">Delivery Address *</label>
+                            <textarea id="address" name="address" required rows="3" placeholder="Enter your complete address including landmark"
+                                      class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="paymentMethod" class="block text-sm font-medium text-foreground mb-2">Payment Method *</label>
+                            <select id="paymentMethod" name="paymentMethod" required 
+                                    class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input">
+                                <option value="">Select payment method</option>
+                                <option value="cod">Pay on Delivery</option>
+                                <option value="card">Card Payment</option>
+                                <option value="transfer">Bank Transfer</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary text-primary-foreground px-6 py-4 rounded-lg font-semibold text-lg hover:shadow-lg transition-all duration-200">
+                            Place Order
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-card rounded-lg shadow-lg border border-border p-6">
+                    <h2 class="text-2xl font-semibold text-foreground mb-6">Order Summary</h2>
+                    
+                    <div id="checkout-items" class="space-y-4 mb-6">
+                        <!-- Order items will be populated by JavaScript -->
+                    </div>
+
+                    <div class="border-t border-border pt-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-muted-foreground">Subtotal:</span>
+                            <span id="checkout-subtotal" class="font-medium">₦0</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-muted-foreground">Delivery Fee:</span>
+                            <span class="font-medium">₦2,500</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xl font-bold border-t border-border pt-4">
+                            <span>Total:</span>
+                            <span id="checkout-total" class="text-primary">₦2,500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-section">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <h1 class="text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">Contact Us</h1>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-card rounded-lg shadow-lg border border-border p-8">
+                    <h2 class="text-2xl font-semibold text-foreground mb-6">Send us a Message</h2>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="contactName" class="block text-sm font-medium text-foreground mb-2">Your Name *</label>
+                            <input type="text" id="contactName" name="contactName" required 
+                                   class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input">
+                        </div>
+
+                        <div>
+                            <label for="contactEmail" class="block text-sm font-medium text-foreground mb-2">Email Address *</label>
+                            <input type="email" id="contactEmail" name="contactEmail" required 
+                                   class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input">
+                        </div>
+
+                        <div>
+                            <label for="contactSubject" class="block text-sm font-medium text-foreground mb-2">Subject *</label>
+                            <input type="text" id="contactSubject" name="contactSubject" required 
+                                   class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input">
+                        </div>
+
+                        <div>
+                            <label for="contactMessage" class="block text-sm font-medium text-foreground mb-2">Message *</label>
+                            <textarea id="contactMessage" name="contactMessage" required rows="6" 
+                                      class="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-primary transition-colors duration-200 bg-input"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary text-primary-foreground px-6 py-4 rounded-lg font-semibold text-lg hover:shadow-lg transition-all duration-200">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <!-- Contact Details -->
+                    <div class="bg-card rounded-lg shadow-lg border border-border p-8">
+                        <h2 class="text-2xl font-semibold text-foreground mb-6">Get in Touch</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-primary-foreground"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-foreground mb-1">Address</h3>
+                                    <p class="text-muted-foreground">15 Allen Avenue, Ikeja<br>Lagos, Nigeria</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-secondary-foreground"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-foreground mb-1">Phone</h3>
+                                    <p class="text-muted-foreground">+234 810 123 4567</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-accent-foreground"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-foreground mb-1">Email</h3>
+                                    <p class="text-muted-foreground">support@naijashop.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Hours -->
+                    <div class="bg-card rounded-lg shadow-lg border border-border p-8">
+                        <h2 class="text-2xl font-semibold text-foreground mb-6">Business Hours</h2>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-muted-foreground">Monday - Friday</span>
+                                <span class="font-medium">9:00 AM - 7:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-muted-foreground">Saturday</span>
+                                <span class="font-medium">10:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-muted-foreground">Sunday</span>
+                                <span class="font-medium">12:00 PM - 5:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="bg-card rounded-lg shadow-lg border border-border p-8">
+                        <h2 class="text-2xl font-semibold text-foreground mb-6">Follow Us</h2>
+                        
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white hover:bg-blue-700 transition-colors duration-200">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-pink-600 rounded-lg flex items-center justify-center text-white hover:bg-pink-700 transition-colors duration-200">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-400 rounded-lg flex items-center justify-center text-white hover:bg-blue-500 transition-colors duration-200">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center text-white hover:bg-green-700 transition-colors duration-200">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-card border-t border-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-primary-foreground text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-primary">NaijaShop</span>
+                    </div>
+                    <p class="text-muted-foreground text-sm">Your trusted Nigerian online store for fashion, electronics, and groceries.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-foreground mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="showPage('home')" class="text-muted-foreground hover:text-primary transition-colors duration-200">Home</button></li>
+                        <li><button onclick="showPage('cart')" class="text-muted-foreground hover:text-primary transition-colors duration-200">Cart</button></li>
+                        <li><button onclick="showPage('contact')" class="text-muted-foreground hover:text-primary transition-colors duration-200">Contact</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-foreground mb-4">Categories</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="filterProducts('fashion'); showPage('home');" class="text-muted-foreground hover:text-primary transition-colors duration-200">Fashion</button></li>
+                        <li><button onclick="filterProducts('electronics'); showPage('home');" class="text-muted-foreground hover:text-primary transition-colors duration-200">Electronics</button></li>
+                        <li><button onclick="filterProducts('groceries'); showPage('home');" class="text-muted-foreground hover:text-primary transition-colors duration-200">Groceries</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-semibold text-foreground mb-4">Contact Info</h3>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li>15 Allen Avenue, Ikeja, Lagos</li>
+                        <li>+234 810 123 4567</li>
+                        <li>support@naijashop.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground">
+                <p>&copy; 2024 NaijaShop. All rights reserved. Made with ❤️ in Nigeria.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product data
+        const products = [
+            {id: 1, name: "Premium Agbada", price: 45000, category: "fashion", image: "agbada.jpg"},
+            {id: 2, name: "Ankara Midi Dress", price: 18500, category: "fashion", image: "dress.jpg"},
+            {id: 3, name: "Designer Kaftan", price: 25600, category: "fashion", image: "kaftan.jpg"},
+            {id: 4, name: "Beaded Jewelry Set", price: 12800, category: "fashion", image: "jewelry.jpg"},
+            {id: 5, name: "Premium Smartphone", price: 285000, category: "electronics", image: "phone.jpg"},
+            {id: 6, name: "Business Laptop", price: 485000, category: "electronics", image: "laptop.jpg"},
+            {id: 7, name: "Wireless Headphones", price: 75000, category: "electronics", image: "headphones.jpg"},
+            {id: 8, name: "Smart Fitness Watch", price: 125000, category: "electronics", image: "watch.jpg"},
+            {id: 9, name: "Premium Rice 25kg", price: 18500, category: "groceries", image: "rice.jpg"},
+            {id: 10, name: "Fresh Palm Oil 4L", price: 8200, category: "groceries", image: "oil.jpg"},
+            {id: 11, name: "Fresh Plantain (1 Bunch)", price: 2500, category: "groceries", image: "plantain.jpg"},
+            {id: 12, name: "Fresh Yam Tubers (5kg)", price: 6800, category: "groceries", image: "yam.jpg"}
+        ];
+
+        // Cart management
+        let cart = JSON.parse(localStorage.getItem('naijashop-cart')) || [];
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // Update page-specific content
+            if (pageId === 'cart') {
+                updateCartDisplay();
+            } else if (pageId === 'checkout') {
+                updateCheckoutDisplay();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu functionality
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            
+            menu.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            
+            menu.classList.remove('open');
+            overlay.classList.add('hidden');
+        }
+
+        // Product filtering
+        function filterProducts(category) {
+            const productCards = document.querySelectorAll('.product-card');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            // Update button states
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active', 'bg-primary', 'text-primary-foreground');
+                btn.classList.add('bg-muted', 'text-muted-foreground');
+            });
+            
+            event.target.classList.remove('bg-muted', 'text-muted-foreground');
+            event.target.classList.add('active', 'bg-primary', 'text-primary-foreground');
+            
+            // Filter products
+            productCards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.3s ease-in-out';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Cart functionality
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            saveCart();
+            
+            // Show feedback
+            showNotification(`${product.name} added to cart!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            updateCartDisplay();
+            saveCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartCount();
+                    updateCartDisplay();
+                    saveCart();
+                }
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function updateCartDisplay() {
+            const cartEmpty = document.getElementById('cart-empty');
+            const cartContent = document.getElementById('cart-content');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartEmpty.style.display = 'block';
+                cartContent.classList.add('hidden');
+            } else {
+                cartEmpty.style.display = 'none';
+                cartContent.classList.remove('hidden');
+                
+                // Generate cart items HTML
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item slide-in flex items-center space-x-4 p-4 border border-border rounded-lg bg-background">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-foreground">${item.name}</h3>
+                            <p class="text-muted-foreground">₦${item.price.toLocaleString()}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 bg-muted hover:bg-primary hover:text-primary-foreground rounded-full flex items-center justify-center transition-colors duration-200">
+                                <i class="fas fa-minus text-xs"></i>
+                            </button>
+                            <input type="number" value="${item.quantity}" readonly class="quantity-input w-16 text-center border border-border rounded px-2 py-1 bg-input">
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 bg-muted hover:bg-primary hover:text-primary-foreground rounded-full flex items-center justify-center transition-colors duration-200">
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-foreground">₦${(item.price * item.quantity).toLocaleString()}</p>
+                            <button onclick="removeFromCart(${item.id})" class="text-destructive hover:text-destructive/80 text-sm mt-1 transition-colors duration-200">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Update total
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = `₦${total.toLocaleString()}`;
+            }
+        }
+
+        function updateCheckoutDisplay() {
+            const checkoutItems = document.getElementById('checkout-items');
+            const checkoutSubtotal = document.getElementById('checkout-subtotal');
+            const checkoutTotal = document.getElementById('checkout-total');
+            
+            if (cart.length === 0) {
+                checkoutItems.innerHTML = '<p class="text-muted-foreground">No items in cart</p>';
+                checkoutSubtotal.textContent = '₦0';
+                checkoutTotal.textContent = '₦2,500';
+                return;
+            }
+            
+            // Generate checkout items
+            checkoutItems.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center py-2">
+                    <div>
+                        <span class="font-medium text-foreground">${item.name}</span>
+                        <span class="text-muted-foreground ml-2">x${item.quantity}</span>
+                    </div>
+                    <span class="font-medium">₦${(item.price * item.quantity).toLocaleString()}</span>
+                </div>
+            `).join('');
+            
+            // Update totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deliveryFee = 2500;
+            const total = subtotal + deliveryFee;
+            
+            checkoutSubtotal.textContent = `₦${subtotal.toLocaleString()}`;
+            checkoutTotal.textContent = `₦${total.toLocaleString()}`;
+        }
+
+        function saveCart() {
+            localStorage.setItem('naijashop-cart', JSON.stringify(cart));
+        }
+
+        // Form handling
+        function handleCheckoutForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const orderData = Object.fromEntries(formData);
+            
+            // TODO: Implement form validation and order processing
+            
+            alert('Thank you for shopping with us! Your order has been placed successfully.');
+            
+            // Clear cart
+            cart = [];
+            updateCartCount();
+            saveCart();
+            
+            // Reset form
+            event.target.reset();
+            
+            // Redirect to home
+            showPage('home');
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            // TODO: Implement contact form submission
+            
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-primary text-primary-foreground px-6 py-3 rounded-lg shadow-lg z-50 animate-pulse';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize cart count
+            updateCartCount();
+            
+            // Mobile menu events
+            document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+            document.getElementById('close-mobile-menu').addEventListener('click', closeMobileMenu);
+            
+            // Form events
+            document.getElementById('checkout-form').addEventListener('submit', handleCheckoutForm);
+            document.getElementById('contact-form').addEventListener('submit', handleContactForm);
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

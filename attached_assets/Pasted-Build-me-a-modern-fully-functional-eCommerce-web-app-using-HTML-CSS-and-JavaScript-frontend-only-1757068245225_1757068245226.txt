@@ -1,0 +1,133 @@
+Build me a modern, fully functional eCommerce web app using HTML, CSS, and JavaScript (frontend only, no backend).
+
+The web app should include the following pages:
+
+index.html (Homepage / Product listing)
+
+product.html (Individual product details page)
+
+cart.html (Cart page)
+
+checkout.html (Checkout page)
+
+contact.html (Contact page with Nigerian dummy info)
+
+testimonial.html (Customer testimonials page)
+
+style.css (all styling, clean modern UI)
+
+script.js (all interactivity, cart logic, search, etc.)
+
+Core Features:
+
+Product Listing (Homepage):
+
+Grid layout with at least 8 sample products.
+
+Each product shows an image, name, short description, price in ₦ (Naira), and an “Add to Cart” + “View Details” button.
+
+Smooth hover animations on product cards.
+
+Products should load with a smooth fade-in animation.
+
+Product Details Page (product.html):
+
+Displays full product information, multiple images, price, description, and an “Add to Cart” button.
+
+Image zoom effect on hover.
+
+Related products section.
+
+Search & Filter:
+
+Search bar on homepage to filter products by name.
+
+Filter options: by price range and category (e.g., Fashion, Electronics, Groceries).
+
+Sorting dropdown (Price: Low → High, High → Low).
+
+Wishlist (Favorites):
+
+Each product should have a heart icon ❤️.
+
+Clicking it saves product to a “Wishlist” (stored in localStorage).
+
+Wishlist page can be a section inside the cart or a separate page (wishlist.html).
+
+Cart Page (cart.html):
+
+Items stored in localStorage so they persist between pages.
+
+Quantity selector (+ / – buttons).
+
+Dynamic cart total in ₦.
+
+Remove item option.
+
+Toast notification: when user adds/removes items, show a smooth popup (e.g., “✅ Item added to cart”).
+
+Checkout Page (checkout.html):
+
+Form fields: Full Name, Email, Phone, Address, Payment Method (Pay on Delivery / Card Payment).
+
+Order summary with total price.
+
+Form validation (cannot submit empty fields).
+
+On submit: confirmation alert (alert("🎉 Thank you for shopping with us!")).
+
+Contact Us Page (contact.html):
+
+Nigerian dummy contact info:
+
+Address: 15 Allen Avenue, Ikeja, Lagos, Nigeria
+
+Phone: +234 810 123 4567
+
+Email: support@naijashop.com
+
+Contact form (Name, Email, Message).
+
+Social media icons (Facebook, Instagram, Twitter).
+
+Optional: embedded Google Map.
+
+Testimonial Page (testimonial.html):
+
+Customer reviews with names, profile images, star ratings, and feedback.
+
+At least 4 testimonial cards.
+
+Smooth slider or fade-in animation for testimonials.
+
+Add a “Write a Review” form with Name, Email, Rating (1–5), and Message (store locally for demo).
+
+UI & Styling:
+
+Use clean, modern, professional design.
+
+Colors: white/cream backgrounds, green or gold accents.
+
+Google Fonts (e.g., Poppins, Montserrat).
+
+Smooth animations (hover effects, fade-ins, slide transitions).
+
+Responsive (desktop, tablet, mobile).
+
+Hamburger menu on mobile.
+
+JavaScript Interactivity:
+
+LocalStorage for cart and wishlist persistence.
+
+Dynamic updates to cart total.
+
+Toast notifications for actions.
+
+Smooth scroll navigation.
+
+Product search, filter, and sorting logic.
+
+Testimonial slider + review submission form.
+
+The site should feel like a real Nigerian online store — professional, responsive, animated, and trustworthy.

@@ -1,8 +1,10 @@
 import { type User, type InsertUser, type Newsletter, type InsertNewsletter } from "@shared/schema";
-import { db } from "./db";
-import { users, newsletters } from "@shared/schema";
-import { eq } from "drizzle-orm";
 import bcrypt from "bcrypt";
+
+// For development, we'll use in-memory storage
+// In production, you would use the database
+const users: User[] = [];
+const newsletters: Newsletter[] = [];
 
 // modify the interface with any CRUD methods
 // you might need
@@ -18,13 +20,11 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user || undefined;
+    return users.find(user => user.id === id);
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.email, email));
-    return user || undefined;
+    return users.find(user => user.email === email);
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
@@ -32,13 +32,15 @@ export class DatabaseStorage implements IStorage {
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(insertUser.password, saltRounds);
     
-    const [user] = await db
-      .insert(users)
-      .values({
-        ...insertUser,
-        password: hashedPassword,
-      })
-      .returning();
+    const user: User = {
+      id: Math.random().toString(36).substr(2, 9),
+      ...insertUser,
+      password: hashedPassword,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    
+    users.push(user);
     return user;
   }
 
@@ -47,21 +49,26 @@ export class DatabaseStorage implements IStorage {
   }
 
   async subscribeNewsletter(email: string): Promise<Newsletter> {
-    const [newsletter] = await db
-      .insert(newsletters)
-      .values({ email })
-      .onConflictDoUpdate({
-        target: newsletters.email,
-        set: {
-          isActive: 1,
-        },
-      })
-      .returning();
+    const existingIndex = newsletters.findIndex(n => n.email === email);
+    
+    if (existingIndex >= 0) {
+      newsletters[existingIndex].isActive = 1;
+      return newsletters[existingIndex];
+    }
+    
+    const newsletter: Newsletter = {
+      id: Math.random().toString(36).substr(2, 9),
+      email,
+      isActive: 1,
+      createdAt: new Date().toISOString(),
+    };
+    
+    newsletters.push(newsletter);
     return newsletter;
   }
 
   async isEmailSubscribed(email: string): Promise<boolean> {
-    const [newsletter] = await db.select().from(newsletters).where(eq(newsletters.email, email));
+    const newsletter = newsletters.find(n => n.email === email);
     return newsletter ? newsletter.isActive === 1 : false;
   }
 }

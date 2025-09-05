@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
-import { X, ShoppingBag, LogIn, UserPlus } from 'lucide-react';
+import { X, ShoppingBag, LogIn, UserPlus, User, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface NavItem {
   path: string;
@@ -16,9 +17,16 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose, navItems, currentLocation }: MobileMenuProps) {
+  const { user, logout } = useAuth();
+  
   if (!isOpen) return null;
 
   const handleNavClick = () => {
+    onClose();
+  };
+
+  const handleLogout = () => {
+    logout();
     onClose();
   };
 
@@ -68,25 +76,51 @@ export function MobileMenu({ isOpen, onClose, navItems, currentLocation }: Mobil
             
             {/* Mobile Auth Buttons */}
             <div className="border-t border-border pt-4 mt-6 space-y-3">
-              <Link href="/signin" onClick={handleNavClick}>
-                <Button
-                  variant="ghost"
-                  className="w-full justify-start h-12 rounded-xl hover:bg-primary/10 transition-all duration-300"
-                  data-testid="mobile-signin-button"
-                >
-                  <LogIn className="h-5 w-5 mr-3" />
-                  Sign In
-                </Button>
-              </Link>
-              <Link href="/signup" onClick={handleNavClick}>
-                <Button
-                  className="w-full justify-start h-12 rounded-xl bg-primary hover:bg-primary/90 transition-all duration-300"
-                  data-testid="mobile-signup-button"
-                >
-                  <UserPlus className="h-5 w-5 mr-3" />
-                  Sign Up
-                </Button>
-              </Link>
+              {user ? (
+                <>
+                  <Link href="/profile" onClick={handleNavClick}>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start h-12 rounded-xl hover:bg-primary/10 transition-all duration-300"
+                      data-testid="mobile-profile-button"
+                    >
+                      <User className="h-5 w-5 mr-3" />
+                      My Profile
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="ghost"
+                    onClick={handleLogout}
+                    className="w-full justify-start h-12 rounded-xl hover:bg-red-50 hover:text-red-600 transition-all duration-300"
+                    data-testid="mobile-logout-button"
+                  >
+                    <LogOut className="h-5 w-5 mr-3" />
+                    Sign Out
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Link href="/signin" onClick={handleNavClick}>
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start h-12 rounded-xl hover:bg-primary/10 transition-all duration-300"
+                      data-testid="mobile-signin-button"
+                    >
+                      <LogIn className="h-5 w-5 mr-3" />
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link href="/signup" onClick={handleNavClick}>
+                    <Button
+                      className="w-full justify-start h-12 rounded-xl bg-primary hover:bg-primary/90 transition-all duration-300"
+                      data-testid="mobile-signup-button"
+                    >
+                      <UserPlus className="h-5 w-5 mr-3" />
+                      Sign Up
+                    </Button>
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
         </div>

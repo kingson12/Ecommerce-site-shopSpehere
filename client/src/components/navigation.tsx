@@ -77,19 +77,21 @@ export function Navigation() {
                   <>
                     {user ? (
                       <div className="flex items-center space-x-3">
-                        <div className="flex items-center space-x-2 px-3 py-2 rounded-xl bg-primary/10 border border-primary/20">
-                          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                            <User className="h-4 w-4 text-white" />
+                        <Link href="/profile">
+                          <div className="flex items-center space-x-2 px-3 py-2 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-all duration-300 cursor-pointer group">
+                            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                              <User className="h-4 w-4 text-white" />
+                            </div>
+                            <div className="text-sm">
+                              <p className="font-medium text-foreground group-hover:text-primary transition-colors" data-testid="user-name">
+                                {user.firstName} {user.lastName}
+                              </p>
+                              <p className="text-xs text-muted-foreground" data-testid="user-email">
+                                {user.email}
+                              </p>
+                            </div>
                           </div>
-                          <div className="text-sm">
-                            <p className="font-medium text-foreground" data-testid="user-name">
-                              {user.firstName} {user.lastName}
-                            </p>
-                            <p className="text-xs text-muted-foreground" data-testid="user-email">
-                              {user.email}
-                            </p>
-                          </div>
-                        </div>
+                        </Link>
                         <Button
                           variant="ghost"
                           size="sm"

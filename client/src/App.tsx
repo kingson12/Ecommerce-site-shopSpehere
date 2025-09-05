@@ -15,6 +15,7 @@ import ProductDetails from "@/pages/product-details";
 import Testimonials from "@/pages/testimonials";
 import Signin from "@/pages/signin";
 import Signup from "@/pages/signup";
+import Profile from "@/pages/profile";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/testimonials" component={Testimonials} />
       <Route path="/signin" component={Signin} />
       <Route path="/signup" component={Signup} />
+      <Route path="/profile" component={Profile} />
       <Route component={NotFound} />
     </Switch>
   );

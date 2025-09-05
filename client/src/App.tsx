@@ -4,6 +4,8 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navigation } from "@/components/navigation";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import Home from "@/pages/home";
 import Products from "@/pages/products";
 import Cart from "@/pages/cart";
@@ -35,8 +37,9 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen bg-background">
+      <AuthProvider>
+        <TooltipProvider>
+          <div className="min-h-screen bg-background">
           <Navigation />
           <main>
             <Router />
@@ -127,22 +130,7 @@ function App() {
 
               {/* Newsletter Section */}
               <div className="border-t border-border/50 mt-12 pt-8">
-                <div className="text-center space-y-4">
-                  <h4 className="text-xl font-bold text-foreground">Stay Updated</h4>
-                  <p className="text-muted-foreground max-w-2xl mx-auto">
-                    Subscribe to our newsletter for exclusive deals, new arrivals, and authentic Nigerian products delivered to your inbox.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                    <input 
-                      type="email" 
-                      placeholder="Enter your email" 
-                      className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                    />
-                    <button className="px-8 py-3 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors duration-300">
-                      Subscribe
-                    </button>
-                  </div>
-                </div>
+                <NewsletterSignup />
               </div>
 
               {/* Copyright */}
@@ -163,6 +151,7 @@ function App() {
         </div>
         <Toaster />
       </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

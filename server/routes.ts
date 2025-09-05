@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, signinUserSchema } from "@shared/schema";
+import { insertUserSchema, signinUserSchema, insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -63,6 +63,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       console.error("Signin error:", error);
       res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Newsletter subscription route
+  app.post("/api/newsletter/subscribe", async (req, res) => {
+    try {
+      const { email } = insertNewsletterSchema.parse(req.body);
+      
+      // Check if already subscribed
+      const isSubscribed = await storage.isEmailSubscribed(email);
+      if (isSubscribed) {
+        return res.status(409).json({ message: "Email is already subscribed to our newsletter" });
+      }
+      
+      const newsletter = await storage.subscribeNewsletter(email);
+      
+      res.status(201).json({ 
+        message: "Successfully subscribed to newsletter!", 
+        newsletter: { email: newsletter.email } 
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Please enter a valid email address", errors: error.errors });
+      }
+      console.error("Newsletter subscription error:", error);
+      res.status(500).json({ message: "Failed to subscribe to newsletter" });
     }
   });
 

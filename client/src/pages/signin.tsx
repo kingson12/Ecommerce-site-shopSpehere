@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
 
 const signinSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -22,6 +23,7 @@ export default function Signin() {
   const [isLoading, setIsLoading] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { setUser } = useAuth();
 
   const form = useForm<SigninForm>({
     resolver: zodResolver(signinSchema),
@@ -47,6 +49,9 @@ export default function Signin() {
       if (!response.ok) {
         throw new Error(result.message || 'Sign in failed');
       }
+      
+      // Set user in context
+      setUser(result.user);
       
       toast({
         title: "Welcome back!",

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import { ShoppingBag, ShoppingCart, Menu, X, LogIn, UserPlus } from 'lucide-react';
+import { ShoppingBag, ShoppingCart, Menu, X, LogIn, UserPlus, User, LogOut } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getCartFromStorage, getCartItemCount } from '@/lib/cart';
@@ -10,6 +11,7 @@ export function Navigation() {
   const [location] = useLocation();
   const [cartCount, setCartCount] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user, logout, isLoading } = useAuth();
 
   useEffect(() => {
     const updateCartCount = () => {
@@ -67,31 +69,65 @@ export function Navigation() {
               ))}
             </div>
 
-            {/* Auth Buttons, Cart Icon & Mobile Menu Button */}
+            {/* Auth Buttons/Profile, Cart Icon & Mobile Menu Button */}
             <div className="flex items-center space-x-3">
-              {/* Desktop Auth Buttons */}
+              {/* Desktop Auth/Profile Section */}
               <div className="hidden md:flex items-center space-x-2">
-                <Link href="/signin">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-10 px-4 rounded-xl hover:bg-primary/10 transition-all duration-300 group"
-                    data-testid="signin-button"
-                  >
-                    <LogIn className="h-4 w-4 mr-2 group-hover:text-primary transition-colors" />
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/signup">
-                  <Button
-                    size="sm"
-                    className="h-10 px-4 rounded-xl bg-primary hover:bg-primary/90 transition-all duration-300 group"
-                    data-testid="signup-button"
-                  >
-                    <UserPlus className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
-                    Sign Up
-                  </Button>
-                </Link>
+                {!isLoading && (
+                  <>
+                    {user ? (
+                      <div className="flex items-center space-x-3">
+                        <div className="flex items-center space-x-2 px-3 py-2 rounded-xl bg-primary/10 border border-primary/20">
+                          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <User className="h-4 w-4 text-white" />
+                          </div>
+                          <div className="text-sm">
+                            <p className="font-medium text-foreground" data-testid="user-name">
+                              {user.firstName} {user.lastName}
+                            </p>
+                            <p className="text-xs text-muted-foreground" data-testid="user-email">
+                              {user.email}
+                            </p>
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={logout}
+                          className="h-10 px-4 rounded-xl hover:bg-red-50 hover:text-red-600 transition-all duration-300 group"
+                          data-testid="logout-button"
+                        >
+                          <LogOut className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
+                          Sign Out
+                        </Button>
+                      </div>
+                    ) : (
+                      <>
+                        <Link href="/signin">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-10 px-4 rounded-xl hover:bg-primary/10 transition-all duration-300 group"
+                            data-testid="signin-button"
+                          >
+                            <LogIn className="h-4 w-4 mr-2 group-hover:text-primary transition-colors" />
+                            Sign In
+                          </Button>
+                        </Link>
+                        <Link href="/signup">
+                          <Button
+                            size="sm"
+                            className="h-10 px-4 rounded-xl bg-primary hover:bg-primary/90 transition-all duration-300 group"
+                            data-testid="signup-button"
+                          >
+                            <UserPlus className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
+                            Sign Up
+                          </Button>
+                        </Link>
+                      </>
+                    )}
+                  </>
+                )}
               </div>
 
               <Link href="/cart" className="relative group" data-testid="cart-button">

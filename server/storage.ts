@@ -1,6 +1,6 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type User, type InsertUser, type Newsletter, type InsertNewsletter } from "@shared/schema";
 import { db } from "./db";
-import { users } from "@shared/schema";
+import { users, newsletters } from "@shared/schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcrypt";
 
@@ -12,6 +12,8 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   verifyPassword(password: string, hashedPassword: string): Promise<boolean>;
+  subscribeNewsletter(email: string): Promise<Newsletter>;
+  isEmailSubscribed(email: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -42,6 +44,25 @@ export class DatabaseStorage implements IStorage {
 
   async verifyPassword(password: string, hashedPassword: string): Promise<boolean> {
     return bcrypt.compare(password, hashedPassword);
+  }
+
+  async subscribeNewsletter(email: string): Promise<Newsletter> {
+    const [newsletter] = await db
+      .insert(newsletters)
+      .values({ email })
+      .onConflictDoUpdate({
+        target: newsletters.email,
+        set: {
+          isActive: 1,
+        },
+      })
+      .returning();
+    return newsletter;
+  }
+
+  async isEmailSubscribed(email: string): Promise<boolean> {
+    const [newsletter] = await db.select().from(newsletters).where(eq(newsletters.email, email));
+    return newsletter ? newsletter.isActive === 1 : false;
   }
 }
 
